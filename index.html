@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meet UNICE Dental Art at PDC | Complex Cases, Solved</title>
+  <meta name="description" content="Visit UNICE Dental Art at the Pacific Dental Conference in Vancouver. Pre-book a 15-min consult at Booth #221 and get a free night guard on your first order plus a UNICE gift." />
+  <link rel="icon" type="image/svg+xml" href="assets/symbol.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Brand palette (from UNICE brand system) */
+      --gold: #c6aa6f;          /* C22 M29 Y60 K7 */
+      --navy: #1f2b42;          /* C94 M78 Y45 K50 */
+      --ivory: #f6f5f1;         /* C4 M3 Y6 K0 */
+
+      /* Derived tones */
+      --gold-hover: #b39558;
+      --gold-text: #8a6f3b;     /* darker gold for small text on light backgrounds */
+      --gold-soft: #f3ecdd;
+      --navy-deep: #172033;
+      --navy-ink: #111827;
+      --stone: #e6e3dc;
+      --sand: #ddd4c4;
+      --text-dark: #1f2b42;
+      --text-muted: #5f6673;
+      --white: #ffffff;
+      --border-color: #e4e1d9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--ivory);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold-text);
+      margin-bottom: 12px;
+    }
+
+    /* ---------- Top bar ---------- */
+    .top-bar {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--navy-deep);
+      color: var(--white);
+      padding: 18px 0;
+    }
+
+    /* Hairline gold rule */
+    .top-bar::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.75;
+    }
+
+    /* Bright glint that glides along the rule toward the booth number */
+    .top-bar::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: -260px;
+      width: 260px;
+      height: 3px;
+      background: radial-gradient(ellipse at center, rgba(255, 246, 220, 1) 0%, rgba(240, 220, 170, 0.75) 25%, rgba(198, 170, 111, 0) 70%);
+      filter: blur(0.3px);
+      animation: glint 4.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glint {
+      0%   { left: -260px; opacity: 0; }
+      8%   { opacity: 1; }
+      70%  { opacity: 1; }
+      80%  { left: calc(100% - 130px); opacity: 0; }
+      100% { left: calc(100% - 130px); opacity: 0; }
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* --logo-h drives both the logo and "Dental Art Ltd.":
+       28px text at the 54px desktop logo, scaled down with it on mobile.
+       Text is Poppins Medium, like the "UNICE" wordmark tile. */
+    .brand-logo {
+      --logo-h: 54px;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 16px;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .brand-logo img {
+      height: var(--logo-h);
+      width: auto;
+      display: block;
+    }
+
+    .brand-sub {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: calc(var(--logo-h) * 28 / 54);
+      letter-spacing: 0.005em;
+      color: var(--gold);
+      white-space: nowrap;
+      /* Centre the text on the logo's "E": its middle sits 64.9% down the logo
+         (from the SVG: E spans y 88.8–268.1 of 275.2). With line-height 1 the
+         capitals' middle is the box's middle, so shift the box by half its height. */
+      margin-top: calc(var(--logo-h) * 0.649 - 0.5em);
+    }
+
+    .booth-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .booth-pin {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      fill: var(--gold);
+    }
+
+    .booth-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+    }
+
+    .booth-event {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #d9dde5;
+    }
+
+    .booth-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: var(--white);
+      padding: 44px 0 48px;   /* bottom room so a dragged ring never gets cut off */
+      /* Fill the first screen below the top bar; the rings take whatever height is left */
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - var(--topbar-h, 92px));
+      min-height: calc(100svh - var(--topbar-h, 92px));
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    /* Left column stretches to the form card's height: eyebrow lines up with the
+       card top, last checklist line with the card bottom */
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 4px 0 2px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      color: var(--gold);
+      font-weight: 500;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: 3.7rem;
+      line-height: 1.12;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p.lead {
+      font-size: 1.2rem;
+      color: #c9ced8;
+      max-width: 580px;
+    }
+
+    .hero-checklist {
+      list-style: none;
+    }
+
+    .hero-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+      color: #e3e6ec;
+    }
+
+    .hero-checklist li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-icon {
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    /* ---------- Form card ---------- */
+    .form-card {
+      background-color: var(--white);
+      color: var(--text-dark);
+      border-radius: 14px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .form-ribbon {
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+      padding: 11px 12px;
+    }
+
+    .form-body {
+      padding: 24px 30px 22px;
+    }
+
+    .form-card h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .form-card p.form-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .form-perks {
+      list-style: none;
+      background: var(--gold-soft);
+      border-radius: 8px;
+      padding: 8px 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-perks li {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--navy);
+      padding: 3px 0 3px 24px;
+      position: relative;
+    }
+
+    .form-perks li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gold-text);
+      font-weight: 700;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cfd3da;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background-color: var(--white);
+      color: var(--text-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(31, 43, 66, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--gold-hover);
+    }
+
+    .btn-submit:active {
+      transform: translateY(1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .form-status {
+      display: none;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 28px;
+    }
+
+    .form-success .big-check {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      font-size: 1.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .form-success h2 {
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Pre-booking perks (Lead magnet) ---------- */
+    .perks {
+      padding: 88px 0;
+      background-color: var(--ivory);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 52px;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.2rem;      /* matches the hero lead text */
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .perk-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 40px 30px 34px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(31, 43, 66, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .perk-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(31, 43, 66, 0.1);
+    }
+
+    .perk-card.featured {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .perk-num {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold-text);
+    }
+
+    .perk-card.featured .perk-num {
+      color: var(--gold);
+    }
+
+    .perk-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+    }
+
+    .perk-card.featured .perk-icon {
+      background: rgba(198, 170, 111, 0.18);
+    }
+
+    .perk-icon svg {
+      width: 34px;
+      height: 34px;
+      stroke: var(--gold-text);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .perk-card.featured .perk-icon svg {
+      stroke: var(--gold);
+    }
+
+    .perk-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-text);
+      margin-bottom: 8px;
+    }
+
+    .perk-card.featured .perk-label {
+      color: var(--gold);
+    }
+
+    .perk-card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .perk-card.featured h3 {
+      color: var(--white);
+    }
+
+    .perk-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .perk-card.featured p {
+      color: #c9ced8;
+    }
+
+    .perks-cta {
+      text-align: center;
+      margin-top: 44px;
+    }
+
+    .perks-fine {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      padding: 15px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+    }
+
+    /* ---------- Pillars ---------- */
+    /* Fine gold rule between the two backgrounds, with a travelling glint like the header's */
+    .pillars {
+      padding: 88px 0;
+      background-color: var(--white);
+      border-top: 1px solid rgba(198, 170, 111, 0.75);
+      position: relative;
+      overflow-x: clip;          /* hides the glint off-screen sideways, lets it sit on the rule */
+    }
+
+    /* Glint: identical to the header's (.top-bar::after), centred on the rule */
+    .pillars::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: -260px;
+      width: 260px;
+      height: 3px;
+      background: radial-gradient(ellipse at center, rgba(255, 246, 220, 1) 0%, rgba(240, 220, 170, 0.75) 25%, rgba(198, 170, 111, 0) 70%);
+      filter: blur(0.3px);
+      animation: glint 4.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+      pointer-events: none;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .pillar-card {
+      background: var(--ivory);
+      padding: 36px 28px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Scroll reveal: cards rise into place one after another (0.15s apart) when
+       the grid scrolls into view. .reveal is only added by the script, so without
+       JS the cards simply show. */
+    .pillars-grid.reveal .pillar-card {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.8s ease-out, transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .pillars-grid.reveal .pillar-card:nth-child(2) { transition-delay: 0.15s; }
+    .pillars-grid.reveal .pillar-card:nth-child(3) { transition-delay: 0.3s; }
+    .pillars-grid.reveal.is-in .pillar-card {
+      opacity: 1;
+      transform: none;
+    }
+
+    .pillar-tag {
+      display: block;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-text);
+      margin-bottom: 14px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .pillar-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .pillar-list {
+      list-style: none;
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .pillar-list li {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .pillar-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* ---------- Lab mood board ---------- */
+    .lab {
+      padding: 88px 0 96px;
+      background-color: var(--stone);
+    }
+
+    .moodboard {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-auto-flow: dense;
+      gap: 4px;
+      background: var(--ivory);
+      padding: 4px;
+      box-shadow: 0 20px 50px rgba(31, 43, 66, 0.12);
+    }
+
+    .tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+    }
+
+    .tile.span-2 {
+      grid-column: span 2;
+      aspect-ratio: auto;
+    }
+
+    /* A photo dropped into any tile fills it edge to edge */
+    .tile > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tile.photo {
+      padding: 0;
+    }
+
+    /* Mouse-parallax photos (driven by --fx / --fy, each -1…1, from the script) */
+    /* Shift is a share of the tile's own size (up to 10%), and the image is scaled
+       up 24% (12% spare on each side), so no tile size ever shows an edge */
+    .tile > img.parallax {
+      transform: translate3d(calc(var(--fx, 0) * 10%), calc(var(--fy, 0) * 10%), 0) scale(1.24);
+      transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Wide photos with the subject at the very top (seminar: the speaker): zoom
+       only 10% from the top edge and drift sideways only, so the top is never cut */
+    .tile > img.parallax.keep-top {
+      transform-origin: 50% 0%;
+      transform: translate3d(calc(var(--fx, 0) * 4.5%), 0, 0) scale(1.1);
+    }
+
+    /* Photo placeholder: remove the .ph div and drop in an <img> to finish */
+    .ph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      background: linear-gradient(145deg, #ece8e0 0%, #ddd6c9 100%);
+      color: #7c7466;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    /* UNICE shape mark above every tile caption */
+    .ph::before {
+      content: "";
+      width: 30px;
+      height: 30px;
+      background: no-repeat center / contain url("assets/shape.svg");
+    }
+
+    .ph.dark {
+      background: linear-gradient(145deg, #2b3954 0%, #1a2438 100%);
+      color: #a8b1c2;
+    }
+
+    /* Navy text tile */
+    .ph.navy-shape {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .ph.mono {
+      background: linear-gradient(145deg, #e2e2e0 0%, #bdbdbb 100%);
+      color: #5d5d5b;
+    }
+
+    .ph.sand {
+      background: linear-gradient(145deg, #e4d6bd 0%, #c9b28a 100%);
+      color: #6f5a35;
+    }
+
+    .ph small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      opacity: 0.8;
+    }
+
+    /* Solid & typographic tiles */
+    .t-navy  { background: var(--navy); }
+    .t-ivory { background: var(--ivory); }
+    .t-sand  { background: var(--sand); }
+    .t-cream { background: #ece6da; }
+
+    .t-gold {
+      background:
+        radial-gradient(120% 80% at 20% 15%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(135deg, #b8975a 0%, #d9c08b 45%, #b08d52 75%, #cbb27c 100%);
+    }
+
+    .mono-mark {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+
+    .t-gold .mono-mark {
+      color: var(--ivory);
+      opacity: 0.92;
+    }
+
+    .logo-lockup .mono-mark {
+      font-size: clamp(1.8rem, 3.6vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .logo-word {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.85rem, 1.6vw, 1.25rem);
+      letter-spacing: 0.22em;
+      color: var(--navy);
+    }
+
+    .logo-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(0.55rem, 0.9vw, 0.7rem);
+      letter-spacing: 0.32em;
+      color: var(--gold-text);
+      margin-top: 4px;
+    }
+
+    .big-word {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.6rem, 1.15vw, 0.95rem);
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+
+    .small-caps {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(0.6rem, 0.95vw, 0.76rem);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .t-navy .small-caps  { color: #d9dde5; }
+    .t-ivory .small-caps,
+    .t-cream .small-caps { color: var(--navy); font-weight: 500; }  /* dark-on-light reads lighter, so a touch heavier to match the navy tiles */
+
+    /* UNICE shape mark above a caption, in its original gold (same size and gap as the tile marks) */
+    .small-caps.with-mark::before {
+      content: "";
+      display: block;
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 10px;
+      background: no-repeat center / contain url("assets/shape.svg");
+    }
+
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 4.4vw, 3.6rem);
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .inset-box {
+      position: relative;
+      width: 78%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(31, 43, 66, 0.12);
+    }
+
+    .inset-box .ph {
+      font-size: 0.62rem;
+      gap: 5px;
+      padding: 8px;
+    }
+
+    .inset-box .ph::before {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;            /* keep the mark from being squeezed out in this small box */
+    }
+
+    /* ---------- Scanners ---------- */
+    .scanners {
+      padding: 40px 0;
+      background-color: var(--white);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .scanners p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .scanner-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 32px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--navy);
+      opacity: 0.8;
+      list-style: none;
+    }
+
+    /* ---------- Bottom CTA ---------- */
+    .bottom-cta {
+      padding: 80px 0;
+      background-color: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .bottom-cta h2 {
+      font-size: 2.3rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .bottom-cta p {
+      color: #c9ced8;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      background-color: var(--navy-ink);
+      color: #9aa3b2;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.85rem;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Responsive ---------- */
+    /* ---------- Interlocked rings (bottom of hero) ---------- */
+    .hero-rings {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* Grows to fill the rest of the screen: taller monitors get bigger rings */
+    .rings-stage {
+      position: relative;
+      flex: 1;
+      min-height: 230px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .rings-stage.dragging {
+      cursor: grabbing;
+    }
+
+    /* Canvas bleeds a little past the stage so rings turned by dragging aren't clipped */
+    .rings-stage canvas {
+      position: absolute;
+      /* 80px taller than the stage; rings sit 20px below its centre */
+      top: -20px;
+      left: 0;
+      width: 100%;
+      height: calc(100% + 80px);
+      pointer-events: none;
+      display: block;
+    }
+
+    .rings-slogan {
+      display: block;
+      width: min(440px, 86%);
+      height: auto;
+      margin: -6px auto 0;    /* tucks up close under the rings */
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 960px) {
+      .rings-stage {
+        min-height: 360px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .pillars-grid,
+      .perks-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+      .moodboard {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .tile.span-2 {
+        aspect-ratio: 2 / 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-bar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand-logo {
+        --logo-h: 30px;
+        gap: 10px;
+      }
+      .booth-info {
+        text-align: left;
+      }
+      .eyebrow {
+        font-size: 0.95rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .form-body {
+        padding: 24px 20px;
+      }
+      .section-header h2,
+      .bottom-cta h2 {
+        font-size: 1.75rem;
+      }
+      .moodboard {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tile {
+        padding: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .top-bar::after, .pillars::after { animation: none; display: none; }
+      .perk-card, .perk-card:hover { transition: none; transform: none; }
+    }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+
+  <!-- Minimal header (no nav links, to keep visitors on the page) -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <a href="#book-consult" class="brand-logo" aria-label="UNICE Dental Art Ltd.">
+        <img src="assets/unice-logo-top-white.svg" alt="UNICE">
+        <span class="brand-sub">Dental Art Ltd.</span>
+      </a>
+      <div class="booth-info">
+        <svg class="booth-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C7.86 1.5 4.5 4.86 4.5 9c0 5.62 7.5 13.5 7.5 13.5s7.5-7.88 7.5-13.5c0-4.14-3.36-7.5-7.5-7.5zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5z"/></svg>
+        <div class="booth-text">
+          <span class="booth-event">Pacific Dental Conference (PDC)</span>
+          <span class="booth-num">Booth #221</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO + FORM ===================== -->
+    <section class="hero" id="book-consult">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div>
+          <span class="eyebrow">Meet UNICE at PDC • Vancouver</span>
+          <h1>Your Complex Cases, <em>Solved.</em></h1>
+          <p class="lead">
+            True restoration goes beyond the assembly line. Step into a new standard of fit and aesthetics—crafted by 20-year master ceramists, perfected by 3D innovation.
+          </p>
+          </div>
+          <ul class="hero-checklist">
+            <li><span class="check-icon" aria-hidden="true">✓</span> <span><strong>20 Years of Full-Service Reliability:</strong> Every restoration category crafted under one local roof.</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span> <span><strong>Bespoke Ceramic Artistry:</strong> Custom shading and natural anatomy by senior ceramists, tailored to every patient.</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span> <span><strong>Digital-First Precision:</strong> Seamless intraoral scan integration with 100% in-house 3D design, milling, and printing.</span></li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <div id="formWrap">
+            <div class="form-ribbon">Pre-Booking Exclusive • Online Only</div>
+            <div class="form-body">
+              <h2>Pre-Book Your 15-Min Booth Consultation</h2>
+              <ul class="form-perks">
+                <li>Guaranteed 15-min consult slot (no waiting)</li>
+                <li>FREE night guard with your first order</li>
+                <li>UNICE commemorative gift at the booth</li>
+              </ul>
+
+              <!--
+                TODO: set data-endpoint to your form backend (Formspree, HubSpot, Mailchimp, Google Apps Script, etc.).
+                Until it is set, submissions are NOT saved anywhere and the visitor sees an error.
+              -->
+              <form id="leadForm" data-endpoint="" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="fullName">Full name *</label>
+                    <input class="form-control" type="text" id="fullName" name="full_name" autocomplete="name" placeholder="Dr. Jane Smith" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="role">Role</label>
+                    <select class="form-control" id="role" name="role">
+                      <option value="Dentist">Dentist</option>
+                      <option value="Specialist">Specialist</option>
+                      <option value="Office Manager">Office Manager</option>
+                      <option value="Hygienist / Assistant">Hygienist / Assistant</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="practice">Practice name *</label>
+                  <input class="form-control" type="text" id="practice" name="practice" autocomplete="organization" placeholder="Smile Dental Clinic" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input class="form-control" type="email" id="email" name="email" autocomplete="email" placeholder="you@clinic.com" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(604) 555-0123">
+                  </div>
+                </div>
+
+                <!-- Honeypot: hidden from people, catches bots -->
+                <input type="text" name="company_website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+                <button type="submit" class="btn-submit" id="submitBtn">Pre-Book &amp; Claim My Perks →</button>
+                <div class="form-status" id="formStatus" role="alert"></div>
+                <p class="form-note">Used only to confirm your PDC appointment. No spam, ever.</p>
+              </form>
+            </div>
+          </div>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <div class="big-check" aria-hidden="true">✓</div>
+            <h2>You're booked &amp; your perks are reserved!</h2>
+            <p>We'll email your confirmation shortly. Show it at Booth #221 to collect your UNICE gift and free night guard voucher.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interlocked gold rings (3D, drag to rotate). Sits on the hero gradient. -->
+      <div class="container hero-rings">
+        <div id="ringsStage" class="rings-stage" role="img" aria-label="Two interlocked gold rings slowly turning: artistry and precision, linked"></div>
+        <img class="rings-slogan" src="assets/unice-slogan-white.svg" alt="UNICE · You &amp; I Create Excellence">
+      </div>
+    </section>
+
+    <!-- ===================== PRE-BOOKING PERKS (LEAD MAGNET) ===================== -->
+    <section class="perks" id="perks">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Exclusive to online pre-bookings</span>
+          <h2>Book Before PDC. Unlock 3 Perks You Won't Get at the Booth.</h2>
+          <p>Walk-up visitors are always welcome, but these benefits are reserved only for clinicians who pre-book online.</p>
+        </div>
+
+        <div class="perks-grid">
+          <article class="perk-card">
+            <span class="perk-num">01</span>
+            <div class="perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </div>
+            <div class="perk-label">Priority Access</div>
+            <h3>Pre-Booked 15-Min Booth Consultation</h3>
+            <p>Meet a specialist in your area of interest, ready to solve your complex cases.</p>
+          </article>
+
+          <article class="perk-card featured">
+            <span class="perk-num">02</span>
+            <div class="perk-icon" aria-hidden="true">
+              <!-- Night guard (occlusal view of a dental arch) -->
+              <svg viewBox="0 0 24 24"><path d="M3.5 20V11a8.5 8.5 0 0 1 17 0v9a1.5 1.5 0 0 1-1.5 1.5h-1.5a1.5 1.5 0 0 1-1.5-1.5v-8.5a4 4 0 0 0-8 0V20a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M12 3v4.5M17.3 5.7l-2.5 2.6M6.7 5.7l2.5 2.6M3.5 12.5H8M16 12.5h4.5M3.5 16.8H8M16 16.8h4.5"/></svg>
+            </div>
+            <div class="perk-label">First Order Bonus</div>
+            <h3>FREE Night Guard</h3>
+            <p>Place your first case with UNICE and we'll include a custom night guard on us. Our thank-you for trying the lab.</p>
+          </article>
+
+          <article class="perk-card">
+            <span class="perk-num">03</span>
+            <div class="perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19M12 9v11"/><path d="M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zM12 9c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg>
+            </div>
+            <div class="perk-label">Booth Gift</div>
+            <h3>UNICE Commemorative Gift</h3>
+            <p>Show your booking confirmation at Booth #221 to pick up a UNICE keepsake made just for PDC.</p>
+          </article>
+        </div>
+
+        <div class="perks-cta">
+          <a href="#book-consult" class="btn-gold">Pre-Book Now &amp; Claim All 3 →</a>
+          <p class="perks-fine">Perks apply to online pre-registrations only. Present your confirmation email at Booth #221.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3 PILLARS ===================== -->
+    <section class="pillars">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Why UNICE</span>
+          <h2>Why Clinicians Trust UNICE</h2>
+          <p>One local lab partner for every case, from a single unit to full-mouth rehabilitation.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-tag">Full-Service</span>
+            <h3>Every Restoration, One Roof</h3>
+            <p>Stop splitting cases across multiple labs. We handle fixed, removable and implant work in-house, so you get one point of contact and consistent quality.</p>
+            <ul class="pillar-list">
+              <li>Crowns, bridges, inlays &amp; onlays</li>
+              <li>Implant abutments &amp; full-arch prosthetics</li>
+              <li>Dentures, partials &amp; night guards</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-tag">Artistry</span>
+            <h3>Master Ceramist Esthetics</h3>
+            <p>Our senior ceramists layer and characterize each restoration by hand, so anterior cases blend in naturally and seat with fewer remakes.</p>
+            <ul class="pillar-list">
+              <li>Custom shade matching</li>
+              <li>Hand-layered porcelain &amp; veneers</li>
+              <li>Natural anatomy &amp; surface texture</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-tag">Precision</span>
+            <h3>Next-Gen 3D Workflow</h3>
+            <p>Send scans straight from your intraoral scanner. CAD design, milling and 3D printing give you predictable fit and fewer chairside adjustments.</p>
+            <ul class="pillar-list">
+              <li>Direct intraoral scan intake</li>
+              <li>In-house CAD/CAM milling</li>
+              <li>3D-printed models &amp; guides</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LAB MOOD BOARD ===================== -->
+    <!--
+      HOW TO ADD PHOTOS:
+      In any tile with class "photo", replace the <div class="ph ...">...</div> line with
+        <img src="images/your-photo.jpg" alt="Describe the photo">
+      The photo will fill the tile automatically (cropped to fit).
+    -->
+    <section class="lab" aria-labelledby="lab-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Inside the Lab</span>
+          <h2 id="lab-title">Where Artistry Meets Precision</h2>
+          <p>A look inside UNICE Dental Art: the people, materials and technology behind every case.</p>
+        </div>
+
+        <div class="moodboard">
+          <!-- Row 1 -->
+         <figure class="tile photo" style="display: flex; justify-content: center; align-items: center; background-color: #000000;">
+  <video src="assets/002.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"></video>
+</figure>
+          <div class="tile t-gold">
+             <div class="ph sand">Reliability<small>We combine advanced digital workflows with strict quality standards. </small></div>
+          </div>
+          <div style="display: flex; justify-content: center; align-items: center; background-color: #ece6da;">
+    <img src="assets/Unice_Official_Logo1.png" style="width: 180px; height: auto;" alt=""/></div>
+
+
+          <figure class="tile photo">
+            <img class="parallax" src="assets/smile.png" alt="">
+          </figure>
+          <div class="tile t-ivory">
+            <div class="stat-num">20</div>
+            <div class="mid-caps">Years of<br>craftsmanship<br> Dental Lab</div>
+          </div>
+
+          <!-- Row 2 -->
+          <figure class="tile photo"><img class="parallax" src="assets/gold.png" alt="">          
+          </figure>
+          
+          
+          <div class="tile t-navy" aria-hidden="true">
+			  <div class="small-caps with-mark"><b>You And I Create Excellence</b><br> In Digital Dentistry.</div></div>
+          
+          <figure class="tile photo">
+            <div class="tile t-ivory">
+            <div class="inset-box">
+              <div class="ph">Trusted by Clinicians, Driven by Results</div>
+            </div>
+            <div class="small-caps">Our commitment to accuracy, reliability, and digital efficiency.</div>
+          </div>
+          </figure>
+			<figure class="tile photo">
+            <div class="ph navy-shape">Fully Integrated Digital Dental<small>Laboratory Solutions for Modern Dentistry.</small></div>
+          </figure>
+
+          <!-- Row 3 -->
+          <figure class="tile photo">
+            <img class="parallax" src="assets/network.png" alt="">
+          </figure>
+          <div class="tile t-sand" aria-hidden="true"><img class="parallax" src="assets/art.png" width="1290" height="1290" alt=""/></div>
+          <div class="tile t-ivory">
+            <div class="big-word">PRECISION</div>
+          </div>
+		<div class="tile t-gold">
+            <div class="mono-mark">U</div>
+          </div>	
+          <figure class="tile photo">
+            <div class="ph">Milling / 3D printer<small>Precision equipment,<br> superior prosthetics.</small></div>
+          </figure>
+          <figure class="tile photo">
+            <div class="ph sand">Implant restoration<small>abutment &amp; crown</small></div>
+          </figure>
+
+          <!-- Row 4 -->
+          <figure class="tile photo span-2">
+           <img class="parallax keep-top" src="assets/semina.png" alt="">
+          </figure>
+          
+          <figure class="tile photo">
+            <div class="ph">Milling / 3D printer<small>Precision equipment,<br> superior prosthetics.</small></div>
+          </figure>
+          <div class="tile t-navy">
+            <div class="small-caps"><b>UNICE Dental Art.</b><br>Master artistry for<br>complex cases.</div>
+			  
+           	<figure class="tile photo">
+			   <img src="assets/stand.png">
+			</figure>
+		  </div>
+			
+			<figure class="tile photo" style="display: flex; justify-content: center; align-items: center; background-color: #000000;">
+  <video src="assets/01.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"></video>
+</figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCANNERS ===================== -->
+    <section class="scanners" aria-label="Compatible intraoral scanners">
+      <div class="container">
+        <p>Works with the scanner you already own</p>
+        <ul class="scanner-logos">
+          <li>iTero</li>
+          <li>3Shape TRIOS</li>
+          <li>Medit</li>
+          <li>Dentsply Sirona Primescan</li>
+          <li>Carestream</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== BOTTOM CTA ===================== -->
+    <section class="bottom-cta">
+      <div class="container">
+        <h2>Bring Us Your Complex Case.</h2>
+        <p>Consult slots at PDC are limited. Pre-book online to lock in your time, your free night guard and your UNICE gift.</p>
+        <a href="#book-consult" class="btn-gold">Pre-Book My Consult</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> UNICE Dental Art. All rights reserved. · Visit us at PDC Vancouver, Booth #221</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Why UNICE cards: rise into place one by one the first time the grid scrolls into view
+    (function () {
+      var grid = document.querySelector('.pillars-grid');
+      if (!grid || !('IntersectionObserver' in window) ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // Already on screen (e.g. reload mid-page): leave the cards as they are
+      if (grid.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+      grid.classList.add('reveal');
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        grid.classList.add('is-in');
+        io.disconnect();
+      }, { rootMargin: '0px 0px -15% 0px' });
+      io.observe(grid);
+    })();
+
+    // Mouse parallax on selected mood-board photos: each image drifts gently
+    // away from the pointer while it moves over the board (mouse only)
+    (function () {
+      var board = document.querySelector('.moodboard');
+      var imgs = board ? board.querySelectorAll('img.parallax') : [];
+      if (!imgs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var pending = null;
+      function apply() {
+        var e = pending; pending = null;
+        var b = board.getBoundingClientRect();     // scale by the board, so every screen size gets the full range
+        imgs.forEach(function (img) {
+          var r = img.parentElement.getBoundingClientRect();
+          var dx = e ? (e.clientX - (r.left + r.width / 2)) / (b.width / 2) : 0;
+          var dy = e ? (e.clientY - (r.top + r.height / 2)) / (b.height / 2) : 0;
+          dx = Math.max(-1, Math.min(1, dx));
+          dy = Math.max(-1, Math.min(1, dy));
+          img.style.setProperty('--fx', (-dx).toFixed(3));
+          img.style.setProperty('--fy', (-dy).toFixed(3));
+        });
+      }
+      board.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        if (!pending) requestAnimationFrame(apply);
+        pending = e;
+      });
+      board.addEventListener('pointerleave', function () {
+        pending = null;
+        requestAnimationFrame(apply);   // ease back to centre
+      });
+    })();
+
+    // Let the hero fill exactly the first screen under the top bar
+    (function () {
+      var bar = document.querySelector('.top-bar');
+      function setBarHeight() {
+        document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
+      }
+      setBarHeight();
+      window.addEventListener('resize', setBarHeight);
+    })();
+
+    (function () {
+      var form = document.getElementById('leadForm');
+      var btn = document.getElementById('submitBtn');
+      var btnLabel = btn.textContent;
+      var statusEl = document.getElementById('formStatus');
+      var wrap = document.getElementById('formWrap');
+      var success = document.getElementById('formSuccess');
+
+      function showError(msg) {
+        statusEl.textContent = msg;
+        statusEl.className = 'form-status error';
+      }
+
+      function showSuccess() {
+        wrap.style.display = 'none';
+        success.style.display = 'block';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        statusEl.className = 'form-status';
+
+        if (!form.checkValidity()) {
+          var firstInvalid = form.querySelector(':invalid');
+          showError('Please fill in your name, practice and a valid email.');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        // Bot trap: pretend to succeed without sending
+        if (form.company_website.value) {
+          showSuccess();
+          return;
+        }
+
+        var endpoint = form.getAttribute('data-endpoint');
+        if (!endpoint) {
+          showError('Online booking is not connected yet. Please visit us at Booth #221.');
+          console.warn('Lead form: set data-endpoint on #leadForm to save submissions.');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+
+        fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            showSuccess();
+          })
+          .catch(function () {
+            showError('Something went wrong. Please try again, or just stop by Booth #221.');
+            btn.disabled = false;
+            btn.textContent = btnLabel;
+          });
+      });
+    })();
+  </script>
+
+  <!-- ===================== INTERLOCKED GOLD RINGS (three.js) ===================== -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    /*
+      Two openwork gold rings, linked (each passes through the other's hole).
+      Ring A rolls back-to-front, ring B turns right-to-left; each spins only about
+      its own centre axis, so they never touch. Drag to turn the whole pair.
+    */
+    const stage = document.getElementById('ringsStage');
+    if (stage) {
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);               // transparent over the hero gradient
+      // Colour look taken from ring-animation/rings-3d.html (ACES + studio room)
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      stage.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      // Studio room for the reflections, given the faintest warm cast so surfaces
+      // seen edge-on (which mirror the room almost untinted) stay gold, not grey
+      const room = new RoomEnvironment();
+      const WARM = new THREE.Color(1.0, 0.95, 0.86);
+      room.traverse(o => {
+        if (o.material && o.material.color) o.material.color.multiply(WARM);
+        if (o.isLight) o.color.multiply(WARM);
+      });
+      scene.environment = pmrem.fromScene(room, 0.04).texture;
+
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+      camera.position.set(0, 0, 7.4);
+
+      // Key and rim lights give the bright metallic glints
+      const key = new THREE.DirectionalLight(0xfff1d6, 2.2);
+      key.position.set(-3, 4, 5);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffe2b0, 1.2);
+      rim.position.set(4, -2, -3);
+      scene.add(rim);
+
+      // Two gold tones so the rings are easy to tell apart (same as rings-3d.html).
+      // No clearcoat: its colourless reflections showed as grey "peeled" patches.
+      // A touch more roughness than a mirror lets reflections melt into soft gradients.
+      const goldMaterial = color => new THREE.MeshPhysicalMaterial({
+        color, metalness: 1, roughness: 0.2, side: THREE.DoubleSide,
+      });
+      const goldLight = goldMaterial(0xe2c07c);   // ring B: brighter, yellower gold
+      const goldDeep  = goldMaterial(0xb58a45);   // ring A: deeper, warmer antique gold
+
+      // fn(u, v) → [x, y, z] on a smooth closed surface; centre(u) → a point inside it.
+      // Normals come from the exact surface (central differences), not averaged
+      // triangles, so the mirror-like gold shows no facet streaks or seams.
+      function surface(fn, centre, nu, nv) {
+        const pos = [], nor = [], idx = [], E = 1e-5;
+        const A = new THREE.Vector3(), B = new THREE.Vector3(), N = new THREE.Vector3(), O = new THREE.Vector3();
+        for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+          const u = i / nu, v = j / nv, p = fn(u, v);
+          A.fromArray(fn(u + E, v)).sub(B.fromArray(fn(u - E, v)));
+          B.fromArray(fn(u, v + E)).sub(N.fromArray(fn(u, v - E)));
+          N.crossVectors(A, B).normalize();
+          O.fromArray(p).sub(A.fromArray(centre(u)));
+          if (N.dot(O) < 0) N.negate();                 // always point outward
+          pos.push(p[0], p[1], p[2]);
+          nor.push(N.x, N.y, N.z);
+        }
+        // Wind triangles to agree with the normals (double-sided shading relies on it)
+        const v3 = k => new THREE.Vector3(pos[3 * k], pos[3 * k + 1], pos[3 * k + 2]);
+        const mid = Math.floor(nu / 2) * (nv + 1) + Math.floor(nv / 2);
+        const face = v3(mid + nv + 1).sub(v3(mid)).cross(v3(mid + 1).sub(v3(mid)));
+        const flip = face.dot(new THREE.Vector3(nor[3 * mid], nor[3 * mid + 1], nor[3 * mid + 2])) < 0;
+        for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+          const a = i * (nv + 1) + j, b = a + nv + 1;
+          if (flip) idx.push(a, a + 1, b, b, a + 1, b + 1);
+          else idx.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+        g.setIndex(idx);
+        return g;
+      }
+
+      // Ring dimensions (scene units). The band is one solid piece whose cross-section
+      // is a rounded rectangle (superellipse): half-thickness T, half-width W radians.
+      // Clearances, all checked:
+      //  - rings: each reaches a + T = 0.45 from its centre line; the two centre
+      //    lines never come closer than 1.0, so 0.90 < 1.0 → the rings never touch
+      //  - rails stay within 0.19 of the centre line; the band's inner face is at 0.21
+      const RING = { R: 1, a: 0.33, T: 0.12, W: 0.82, N: 3.2 };
+
+      // Inner rail: a thin wire that weaves gently up and down, so its spin is visible
+      class RailCurve extends THREE.Curve {
+        constructor(r, z0, amp, k) { super(); Object.assign(this, { r, z0, amp, k }); }
+        getPoint(t, target = new THREE.Vector3()) {
+          const phi = t * 2 * Math.PI;
+          return target.set(this.r * Math.cos(phi), this.r * Math.sin(phi), this.z0 + this.amp * Math.sin(this.k * phi));
+        }
+      }
+
+      // One ring in its local XY plane: a thick solid band that runs around twice while
+      // wrapping 3 times around a tube shell, plus 3 inner rails.
+      function makeRing({ material, R = RING.R, a = RING.a, T = RING.T, W = RING.W, N = RING.N }) {
+        const group = new THREE.Group();
+        const LOOPS = 2, WRAPS = 3, NU = 1400, NV = 72;
+        // Point at angle phi round the ring, psi round the tube, distance r from the tube's centre line
+        const P = (phi, psi, r) => {
+          const rad = R + r * Math.cos(psi);
+          return [rad * Math.cos(phi), rad * Math.sin(phi), r * Math.sin(psi)];
+        };
+        const sp = (x, k) => Math.sign(x) * Math.abs(x) ** k;   // superellipse helper
+        const along = u => [u * LOOPS * 2 * Math.PI, u * WRAPS * 2 * Math.PI];
+        const band = surface((u, v) => {
+          const [phi, psic] = along(u), t = v * 2 * Math.PI;
+          return P(phi, psic + W * sp(Math.cos(t), 2 / N), a + T * sp(Math.sin(t), 2 / N));
+        }, u => { const [phi, psic] = along(u); return P(phi, psic, a); }, NU, NV);
+        group.add(new THREE.Mesh(band, material));
+        for (const z0 of [-0.1, 0, 0.1]) {
+          const rail = new THREE.TubeGeometry(new RailCurve(R - 0.08, z0, 0.04, 3), 480, 0.024, 12, true);
+          group.add(new THREE.Mesh(rail, material));
+        }
+        return group;
+      }
+
+      const pair = new THREE.Group();
+      scene.add(pair);
+
+      const mountA = new THREE.Object3D();
+      mountA.rotation.y = Math.PI / 2;        // axis → world X
+      mountA.position.z = -0.5;
+      const spinA = makeRing({ material: goldDeep });
+      mountA.add(spinA);
+      pair.add(mountA);
+
+      const mountB = new THREE.Object3D();
+      mountB.rotation.x = -Math.PI / 2;       // axis → world Y
+      mountB.position.z = 0.5;
+      const spinB = makeRing({ material: goldLight });
+      spinB.rotation.z = Math.PI / 3;
+      mountB.add(spinB);
+      pair.add(mountB);
+
+      pair.rotation.set(0.42, -0.62, 0.08);
+
+      const SPEED_A = 0.55;   // back → front
+      const SPEED_B = 0.7;    // right → left
+
+      // Drag to rotate the whole pair, with inertia
+      let dragging = false, lastX = 0, lastY = 0, velX = 0, velY = 0;
+      const ROT = 0.0075;
+      const qTmp = new THREE.Quaternion();
+      const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0);
+      const turn = (dx, dy) => {
+        qTmp.setFromAxisAngle(AY, dx * ROT); pair.quaternion.premultiply(qTmp);
+        qTmp.setFromAxisAngle(AX, dy * ROT); pair.quaternion.premultiply(qTmp);
+      };
+      stage.addEventListener('pointerdown', e => {
+        dragging = true; lastX = e.clientX; lastY = e.clientY; velX = velY = 0;
+        stage.setPointerCapture(e.pointerId); stage.classList.add('dragging');
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        turn(dx, dy); velX = dx; velY = dy;
+      });
+      const release = () => { dragging = false; stage.classList.remove('dragging'); };
+      stage.addEventListener('pointerup', release);
+      stage.addEventListener('pointercancel', release);
+
+      // Fit the pair to the canvas using its full turning radius, so no rotation
+      // (auto spin or drag) can ever push a ring out of frame. The stage grows with
+      // each monitor's free space, so the rings grow and shrink with it.
+      const BLEED = 80;                      // canvas extends 40px above and below the stage
+      const TURN_RADIUS = 0.5 + RING.R + RING.a + RING.T;   // pair centre → farthest point
+      const HALF_TAN = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      function resize() {
+        const w = stage.clientWidth, h = stage.clientHeight + BLEED;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        const fit = Math.min(Math.atan(HALF_TAN * 0.97), Math.atan(HALF_TAN * camera.aspect * 0.97));
+        camera.position.z = TURN_RADIUS / Math.sin(fit);
+        camera.updateProjectionMatrix();
+      }
+      new ResizeObserver(resize).observe(stage);
+      resize();
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clock = new THREE.Clock();
+      function step(dt) {
+        const k = reduced ? 0.25 : 1;
+        spinA.rotation.z += SPEED_A * k * dt;
+        spinB.rotation.z -= SPEED_B * k * dt;
+        if (!dragging && (Math.abs(velX) > 0.01 || Math.abs(velY) > 0.01)) {
+          turn(velX, velY); velX *= 0.94; velY *= 0.94;
+        }
+        renderer.render(scene, camera);
+      }
+
+      // Only animate while the rings are on screen
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) { clock.getDelta(); renderer.setAnimationLoop(() => step(Math.min(clock.getDelta(), 0.05))); }
+        else renderer.setAnimationLoop(null);
+      }).observe(stage);
+      step(0);
+
+      window.__rings = { pair, spinA, spinB, step };
+    }
+  </script>
+</body>
+</html>
