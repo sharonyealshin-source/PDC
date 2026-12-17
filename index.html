@@ -292,7 +292,7 @@
     }
 
     .form-body {
-      padding: 24px 30px 22px;
+      padding: 20px 30px 18px;
     }
 
     .form-card h2 {
@@ -313,8 +313,8 @@
       list-style: none;
       background: var(--gold-soft);
       border-radius: 8px;
-      padding: 8px 14px;
-      margin-bottom: 16px;
+      padding: 6px 14px;
+      margin-bottom: 14px;
     }
 
     .form-perks li {
@@ -340,7 +340,7 @@
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .form-group label {
@@ -367,6 +367,24 @@
       outline: none;
       border-color: var(--navy);
       box-shadow: 0 0 0 3px rgba(31, 43, 66, 0.12);
+    }
+
+    select.form-control:invalid { color: #8a909b; }      /* placeholder option looks like a placeholder */
+    select.form-control option { color: var(--text-dark); }
+    /* One line to start (keeps the hero on one screen); grows as the visitor types */
+    textarea.form-control { resize: vertical; min-height: 44px; max-height: 180px; line-height: 1.45; overflow-y: auto; }
+
+    /* Narrow role box, wide topic box, so the topic names are never cut off */
+    .form-row.role-interest { grid-template-columns: 0.8fr 1.2fr; }
+
+    .form-group label .optional {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* After a submit attempt, outline whatever is still missing */
+    .was-validated .form-control:invalid {
+      border-color: #c0392b;
     }
 
     .btn-submit {
@@ -1016,7 +1034,7 @@
     .rings-stage {
       position: relative;
       flex: 1;
-      min-height: 230px;
+      min-height: 220px;
       cursor: grab;
       touch-action: none;
       user-select: none;
@@ -1087,9 +1105,13 @@
       .eyebrow {
         font-size: 0.95rem;
       }
-      .form-row {
+      .form-row,
+      .form-row.role-interest {
         grid-template-columns: 1fr;
         gap: 0;
+      }
+      textarea.form-control {
+        min-height: 68px;           /* no one-screen limit on phones: room for two lines */
       }
       .form-body {
         padding: 24px 20px;
@@ -1145,7 +1167,7 @@
         <div class="hero-copy">
           <div>
           <span class="eyebrow">Meet UNICE at PDC • Vancouver</span>
-          <h1>Your Complex Cases, <em>Solved.</em></h1>
+          <h1>Give us your topic <br> <em> A seminar just for you will be there.</em></h1>
           <p class="lead">
             True restoration goes beyond the assembly line. Step into a new standard of fit and aesthetics—crafted by 20-year master ceramists, perfected by 3D innovation.
           </p>
@@ -1161,38 +1183,30 @@
           <div id="formWrap">
             <div class="form-ribbon">Pre-Booking Exclusive • Online Only</div>
             <div class="form-body">
-              <h2>Pre-Book Your 15-Min Booth Consultation</h2>
+              <h2>Pre-Book Your 15-Min Mini Semina </h2>
               <ul class="form-perks">
-                <li>Guaranteed 15-min consult slot (no waiting)</li>
-                <li>FREE night guard with your first order</li>
+                <li>Customized Mini-Seminars for You</li>
+                <li>FREE Nightguard with your first order</li>
                 <li>UNICE commemorative gift at the booth</li>
               </ul>
 
               <!--
-                TODO: set data-endpoint to your form backend (Formspree, HubSpot, Mailchimp, Google Apps Script, etc.).
-                Until it is set, submissions are NOT saved anywhere and the visitor sees an error.
+                Submissions are emailed to marketing@unicedental.com through FormSubmit (formsubmit.co).
+                The very first submission sends an activation email to that inbox: click "Activate Form"
+                in it once, and every submission after that is delivered.
               -->
-              <form id="leadForm" data-endpoint="" novalidate>
+              <form id="leadForm" data-endpoint="https://formsubmit.co/ajax/marketing@unicedental.com" novalidate>
+                <input type="hidden" name="_subject" value="New PDC pre-booking (Booth #221)">
+                <input type="hidden" name="_template" value="table">
                 <div class="form-row">
                   <div class="form-group">
                     <label for="fullName">Full name *</label>
                     <input class="form-control" type="text" id="fullName" name="full_name" autocomplete="name" placeholder="Dr. Jane Smith" required>
                   </div>
                   <div class="form-group">
-                    <label for="role">Role</label>
-                    <select class="form-control" id="role" name="role">
-                      <option value="Dentist">Dentist</option>
-                      <option value="Specialist">Specialist</option>
-                      <option value="Office Manager">Office Manager</option>
-                      <option value="Hygienist / Assistant">Hygienist / Assistant</option>
-                      <option value="Other">Other</option>
-                    </select>
+                    <label for="practice">Practice name *</label>
+                    <input class="form-control" type="text" id="practice" name="practice" autocomplete="organization" placeholder="Smile Dental Clinic" required>
                   </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="practice">Practice name *</label>
-                  <input class="form-control" type="text" id="practice" name="practice" autocomplete="organization" placeholder="Smile Dental Clinic" required>
                 </div>
 
                 <div class="form-row">
@@ -1201,13 +1215,45 @@
                     <input class="form-control" type="email" id="email" name="email" autocomplete="email" placeholder="you@clinic.com" required>
                   </div>
                   <div class="form-group">
-                    <label for="phone">Phone</label>
-                    <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(604) 555-0123">
+                    <label for="phone">Phone *</label>
+                    <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(604) 555-0123" pattern="[0-9+()\-.\s]{7,}" required>
                   </div>
                 </div>
 
-                <!-- Honeypot: hidden from people, catches bots -->
-                <input type="text" name="company_website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+                <div class="form-row role-interest">
+                  <div class="form-group">
+                    <label for="role">Role</label>
+                    <select class="form-control" id="role" name="role">
+                      <option value="Dentist">Dentist</option>
+                      <option value="Specialist">Specialist</option>
+                      <option value="Office Manager">Office Manager</option>
+                      <option value="Hygienist">Hygienist</option>
+                      <option value="Dental Assistant">Dental Assistant</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <!-- Short labels fit the half-width box; the full topic goes in the email -->
+                    <label for="interest">Area of interest *</label>
+                    <select class="form-control" id="interest" name="interest" required>
+                      <option value="" disabled selected>Select a topic…</option>
+                      <option value="Scanning for Dentures">Denture Scanning</option>
+                      <option value="Surgical Guides">Surgical Guides</option>
+                      <option value="Scanning Know-How to Reduce Chair Time">Chair-Time Saving Scans</option>
+                      <option value="Implant Restorations &amp; Full-Arch">Implant &amp; Full-Arch</option>
+                      <option value="Esthetic Anterior Cases &amp; Custom Shading">Esthetic Anterior Cases</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="requests">Requests or questions <span class="optional">(optional)</span></label>
+                  <textarea class="form-control" id="requests" name="requests" rows="1" placeholder="A case or topic you'd like to discuss"></textarea>
+                </div>
+
+                <!-- Honeypot: hidden from people, catches bots (FormSubmit also drops anything that fills it) -->
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 
                 <button type="submit" class="btn-submit" id="submitBtn">Pre-Book &amp; Claim My Perks →</button>
                 <div class="form-status" id="formStatus" role="alert"></div>
@@ -1422,25 +1468,12 @@
       </div>
     </section>
 
-    <!-- ===================== SCANNERS ===================== -->
-    <section class="scanners" aria-label="Compatible intraoral scanners">
-      <div class="container">
-        <p>Works with the scanner you already own</p>
-        <ul class="scanner-logos">
-          <li>iTero</li>
-          <li>3Shape TRIOS</li>
-          <li>Medit</li>
-          <li>Dentsply Sirona Primescan</li>
-          <li>Carestream</li>
-        </ul>
-      </div>
-    </section>
-
+    
     <!-- ===================== BOTTOM CTA ===================== -->
     <section class="bottom-cta">
       <div class="container">
-        <h2>Bring Us Your Complex Case.</h2>
-        <p>Consult slots at PDC are limited. Pre-book online to lock in your time, your free night guard and your UNICE gift.</p>
+        <h2>Bring your topic to PDC Vancouver.</h2>
+        <p>Stepping into dentures? Looking for digital scan workflows to reduce remakes, or surgical guides for predictable implant placement?<br>Bring your topic to PDC Vancouver. A mini-seminar made just for you will be waiting there.</p>
         <a href="#book-consult" class="btn-gold">Pre-Book My Consult</a>
       </div>
     </section>
@@ -1518,6 +1551,13 @@
       var wrap = document.getElementById('formWrap');
       var success = document.getElementById('formSuccess');
 
+      // Requests box starts one line tall and grows with what is typed
+      var requests = document.getElementById('requests');
+      if (requests) requests.addEventListener('input', function () {
+        requests.style.height = 'auto';
+        requests.style.height = (requests.scrollHeight + 2) + 'px';
+      });
+
       function showError(msg) {
         statusEl.textContent = msg;
         statusEl.className = 'form-status error';
@@ -1532,15 +1572,16 @@
         e.preventDefault();
         statusEl.className = 'form-status';
 
+        form.classList.add('was-validated');
         if (!form.checkValidity()) {
-          var firstInvalid = form.querySelector(':invalid');
-          showError('Please fill in your name, practice and a valid email.');
+          var firstInvalid = form.querySelector('.form-control:invalid');
+          showError('Please fill in your name, practice, email, phone and area of interest.');
           if (firstInvalid) firstInvalid.focus();
           return;
         }
 
         // Bot trap: pretend to succeed without sending
-        if (form.company_website.value) {
+        if (form._honey.value) {
           showSuccess();
           return;
         }
@@ -1562,6 +1603,12 @@
         })
           .then(function (res) {
             if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json().catch(function () { return {}; });
+          })
+          .then(function (data) {
+            // FormSubmit answers 200 with success "false" when it did not deliver
+            // (e.g. the inbox has not activated the form yet)
+            if (data && String(data.success) === 'false') throw new Error(data.message || 'Not delivered');
             showSuccess();
           })
           .catch(function () {
