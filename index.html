@@ -382,10 +382,20 @@
       color: var(--text-muted);
     }
 
-    /* After a submit attempt, outline whatever is still missing */
-    .was-validated .form-control:invalid {
+    /* A field that failed its check: red outline + a short message under it */
+    .form-control.is-invalid {
       border-color: #c0392b;
     }
+    .form-control.is-invalid:focus {
+      box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.14);
+    }
+    .field-error {
+      font-size: 0.76rem;
+      line-height: 1.35;
+      color: #b42318;
+      margin-top: 4px;
+    }
+    .field-error:empty { display: none; }
 
     .btn-submit {
       width: 100%;
@@ -437,33 +447,186 @@
       border: 1px solid #fecaca;
     }
 
+    .form-status.error a { color: inherit; font-weight: 600; }
+
+    /* ---- Sent: same card, ribbon and gold panel as the form ---- */
     .form-success {
-      display: none;
-      text-align: center;
-      padding: 40px 28px;
+      display: none;                /* script shows it as a column, as tall as the form was */
+      flex-direction: column;
+      outline: none;
     }
 
-    .form-success .big-check {
-      width: 56px;
-      height: 56px;
+    .success-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 13px;
+      padding-top: 20px;
+      padding-bottom: 18px;
+    }
+
+    .success-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .success-mark {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: var(--gold-soft);
-      color: var(--gold-text);
-      font-size: 1.75rem;
-      font-weight: 700;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px var(--gold-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 16px;
+      animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    .form-success h2 {
-      margin-bottom: 8px;
+    .success-mark svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: var(--navy);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: successTick 0.45s 0.3s ease-out forwards;
     }
 
-    .form-success p {
-      color: var(--text-muted);
+    @keyframes successPop  { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes successTick { to { stroke-dashoffset: 0; } }
+
+    .form-card .success-head h2 {
+      margin: 0 0 2px;
+      font-size: 1.35rem;
+    }
+
+    .success-head p {
       font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* What they sent, in the same soft-gold panel as the perks list */
+    .success-summary {
+      background: var(--gold-soft);
+      border-radius: 8px;
+      padding: 6px 16px;
+    }
+
+    .success-summary div {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(198, 170, 111, 0.35);
+    }
+
+    .success-summary div:last-child { border-bottom: none; }
+
+    .success-summary dt {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      padding-top: 2px;
+    }
+
+    .success-summary dd {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .success-next-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: -5px;
+    }
+
+    .success-steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 6px;
+    }
+
+    .success-steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 34px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-dark);
+    }
+
+    .success-steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      color: var(--gold-text);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-steps strong { color: var(--navy); word-break: break-word; }
+
+    /* Closing line: "See you at PDC!" on navy, like the hero, with the booth below */
+    .success-booth {
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 16px 18px 14px;
+      text-align: center;
+    }
+
+    .success-booth .see-you {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .success-booth .see-you em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .success-booth .booth-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .success-booth svg { width: 16px; height: 16px; fill: var(--gold); flex-shrink: 0; }
+    .success-booth strong { color: var(--white); font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .success-mark, .success-mark svg { animation: none; stroke-dashoffset: 0; }
     }
 
     /* ---------- Pre-booking perks (Lead magnet) ---------- */
@@ -1183,7 +1346,6 @@
           <div id="formWrap">
             <div class="form-ribbon">Pre-Booking Exclusive • Online Only</div>
             <div class="form-body">
-              <h2>Pre-Book Your 15-Min Mini Semina </h2>
               <ul class="form-perks">
                 <li>Customized Mini-Seminars for You</li>
                 <li>FREE Nightguard with your first order</li>
@@ -1216,7 +1378,7 @@
                   </div>
                   <div class="form-group">
                     <label for="phone">Phone *</label>
-                    <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(604) 555-0123" pattern="[0-9+()\-.\s]{7,}" required>
+                    <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(604) 555-0123" inputmode="tel" maxlength="22" required>
                   </div>
                 </div>
 
@@ -1262,10 +1424,42 @@
             </div>
           </div>
 
-          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
-            <div class="big-check" aria-hidden="true">✓</div>
-            <h2>You're booked &amp; your perks are reserved!</h2>
-            <p>We'll email your confirmation shortly. Show it at Booth #221 to collect your UNICE gift and free night guard voucher.</p>
+          <!-- Shown in place of the form once it is sent: same ribbon, body and gold panel as the form -->
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite" tabindex="-1">
+            <div class="form-ribbon">Pre-Booking Received</div>
+            <div class="form-body success-body">
+              <div class="success-head">
+                <span class="success-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                </span>
+                <div>
+                  <h2 id="successTitle">Thank you!</h2>
+                  <p>Your pre-booking has been sent to the UNICE team.</p>
+                </div>
+              </div>
+
+              <dl class="success-summary">
+                <div><dt>Practice</dt><dd id="sumPractice"></dd></div>
+                <div><dt>Topic</dt><dd id="sumTopic"></dd></div>
+                <div><dt>Email</dt><dd id="sumEmail"></dd></div>
+                <div><dt>Phone</dt><dd id="sumPhone"></dd></div>
+              </dl>
+
+              <h3 class="success-next-title">What happens next</h3>
+              <ol class="success-steps">
+                <li>Your request has arrived at <strong>marketing@unicedental.com</strong>.</li>
+                <li>We'll follow up shortly at <strong id="successEmail">your email</strong> to confirm your mini-seminar time.</li>
+                <li>Show your confirmation at the booth to collect your Nightguard voucher and UNICE gift.</li>
+              </ol>
+
+              <div class="success-booth">
+                <p class="see-you">See you at <em>PDC!</em></p>
+                <p class="booth-line">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C7.86 1.5 4.5 4.86 4.5 9c0 5.62 7.5 13.5 7.5 13.5s7.5-7.88 7.5-13.5c0-4.14-3.36-7.5-7.5-7.5zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5z"/></svg>
+                  <span>Pacific Dental Conference, Vancouver · <strong>Booth #221</strong></span>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1551,6 +1745,91 @@
       var wrap = document.getElementById('formWrap');
       var success = document.getElementById('formSuccess');
 
+      // Phone: whatever is typed (digits, dashes, brackets, spaces) is shown as
+      // (403) 151-7085; a leading 1 becomes +1. Longer numbers stay as plain digits.
+      var phone = document.getElementById('phone');
+      function phoneDigits(v) { return v.replace(/\D/g, '').slice(0, 15); }
+      function formatPhone(d) {
+        var cc = '';
+        if (d.charAt(0) === '1') { cc = '+1 '; d = d.slice(1); }
+        if (d.length > 10) return cc.replace(' ', '') + d;     // international: leave as typed digits
+        if (!d.length) return cc.trim();
+        if (d.length <= 3) return cc + '(' + d;
+        if (d.length <= 6) return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3);
+        return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+      }
+      function checkPhone() {
+        var d = phoneDigits(phone.value);
+        var national = d.charAt(0) === '1' ? d.slice(1) : d;
+        var ok = !d.length || national.length === 10 || (d.charAt(0) !== '1' && d.length >= 11);
+        phone.setCustomValidity(ok ? '' : 'bad');
+      }
+
+      // ---- Field-by-field checks with a short message under each field ----
+      // A field is checked when the visitor leaves it, then live while they fix it.
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+      var MESSAGES = {
+        fullName: { empty: 'Please enter your name.' },
+        practice: { empty: 'Please enter your practice name.' },
+        email:    { empty: 'Please enter your email.', bad: 'Please enter a valid email.' },
+        phone:    { empty: 'Please enter your phone.', bad: 'Please enter all 10 digits.' },
+        interest: { empty: 'Please choose a topic.' }
+      };
+      var errorEls = {};
+      Object.keys(MESSAGES).forEach(function (id) {
+        var field = document.getElementById(id);
+        if (!field) return;
+        var msg = document.createElement('div');
+        msg.className = 'field-error';
+        msg.id = id + 'Error';
+        msg.setAttribute('aria-live', 'polite');
+        field.insertAdjacentElement('afterend', msg);
+        field.setAttribute('aria-describedby', msg.id);
+        errorEls[id] = msg;
+        field.addEventListener('blur', function () { field.dataset.touched = '1'; checkField(field); });
+        field.addEventListener(field.tagName === 'SELECT' ? 'change' : 'input', function () {
+          if (field.dataset.touched) checkField(field);
+        });
+      });
+
+      function checkField(field) {
+        if (field.id === 'phone') checkPhone();
+        if (field.id === 'email') {
+          var v = field.value.trim();
+          field.setCustomValidity(v && !EMAIL_RE.test(v) ? 'bad' : '');
+        }
+        var m = MESSAGES[field.id];
+        var text = '';
+        if (field.validity.valueMissing) text = m.empty;
+        else if (!field.validity.valid) text = m.bad || m.empty;
+        errorEls[field.id].textContent = text;
+        field.classList.toggle('is-invalid', !!text);
+        field.setAttribute('aria-invalid', text ? 'true' : 'false');
+        return !text;
+      }
+      if (phone) {
+        var prevCount = phoneDigits(phone.value).length;
+        phone.addEventListener('input', function (e) {
+          var pos = phone.selectionStart == null ? phone.value.length : phone.selectionStart;
+          var before = phoneDigits(phone.value.slice(0, pos)).length;
+          var d = phoneDigits(phone.value);
+          // Backspace on a bracket, space or dash: remove the digit before it instead
+          if (e.inputType === 'deleteContentBackward' && d.length === prevCount && before > 0) {
+            d = d.slice(0, before - 1) + d.slice(before);
+            before--;
+          }
+          var out = formatPhone(d);
+          phone.value = out;
+          // Put the caret back after the same digit it followed
+          var p = 0, seen = 0;
+          while (p < out.length && seen < before) { if (/\d/.test(out.charAt(p))) seen++; p++; }
+          if (document.activeElement === phone) phone.setSelectionRange(p, p);
+          prevCount = d.length;
+          checkPhone();
+        });
+        phone.addEventListener('blur', checkPhone);
+      }
+
       // Requests box starts one line tall and grows with what is typed
       var requests = document.getElementById('requests');
       if (requests) requests.addEventListener('input', function () {
@@ -1558,25 +1837,45 @@
         requests.style.height = (requests.scrollHeight + 2) + 'px';
       });
 
-      function showError(msg) {
-        statusEl.textContent = msg;
+      function showError(html) {
+        statusEl.innerHTML = html;
         statusEl.className = 'form-status error';
       }
 
+      // Replace the form, in the same spot and at the same height, with the confirmation
       function showSuccess() {
+        var email = form.email.value.trim();
+        var name = form.full_name.value.trim();
+        var topic = form.interest.options[form.interest.selectedIndex];
+        function put(id, v) { document.getElementById(id).textContent = v || '—'; }
+        document.getElementById('successTitle').textContent = name ? 'Thank you, ' + name + '!' : 'Thank you!';
+        put('sumPractice', form.practice.value.trim());
+        put('sumTopic', topic && topic.value ? topic.text : '');
+        put('sumEmail', email);
+        put('sumPhone', form.phone.value.trim());
+        document.getElementById('successEmail').textContent = email || 'your email';
+        // Side-by-side layout: keep the card the same height so the hero doesn't jump.
+        // Stacked (phones): let it be as tall as its content.
+        if (window.innerWidth > 960) success.style.minHeight = wrap.offsetHeight + 'px';
         wrap.style.display = 'none';
-        success.style.display = 'block';
+        success.style.display = 'flex';
+        success.focus();
       }
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         statusEl.className = 'form-status';
 
-        form.classList.add('was-validated');
-        if (!form.checkValidity()) {
-          var firstInvalid = form.querySelector('.form-control:invalid');
-          showError('Please fill in your name, practice, email, phone and area of interest.');
-          if (firstInvalid) firstInvalid.focus();
+        var firstBad = null;
+        Object.keys(MESSAGES).forEach(function (id) {
+          var field = document.getElementById(id);
+          if (!field) return;
+          field.dataset.touched = '1';
+          if (!checkField(field) && !firstBad) firstBad = field;
+        });
+        if (firstBad) {
+          showError('Please check the highlighted fields.');
+          firstBad.focus();
           return;
         }
 
@@ -1596,10 +1895,18 @@
         btn.disabled = true;
         btn.textContent = 'Sending…';
 
+        // The mail service can be slow: reassure after 6 s, give up after 45 s
+        var slowTimer = setTimeout(function () {
+          btn.textContent = 'Still sending, please wait…';
+        }, 6000);
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
+
         fetch(endpoint, {
           method: 'POST',
           body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
+          headers: { 'Accept': 'application/json' },
+          signal: ctrl ? ctrl.signal : undefined
         })
           .then(function (res) {
             if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1609,10 +1916,14 @@
             // FormSubmit answers 200 with success "false" when it did not deliver
             // (e.g. the inbox has not activated the form yet)
             if (data && String(data.success) === 'false') throw new Error(data.message || 'Not delivered');
+            clearTimeout(timer); clearTimeout(slowTimer);
             showSuccess();
           })
-          .catch(function () {
-            showError('Something went wrong. Please try again, or just stop by Booth #221.');
+          .catch(function (err) {
+            clearTimeout(timer); clearTimeout(slowTimer);
+            console.warn('Lead form not delivered:', err && err.message);
+            showError('Sorry, we couldn\u2019t send your booking just now. Please try again, or email us at ' +
+              '<a href="mailto:marketing@unicedental.com">marketing@unicedental.com</a>.');
             btn.disabled = false;
             btn.textContent = btnLabel;
           });
